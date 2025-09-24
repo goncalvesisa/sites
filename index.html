@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Player simples</h1>
+  <ul id="lista"></ul>
+
+  <script>
+    async function carregar() {
+      const res = await fetch('http://localhost:5000/api/musica');
+      const lista = await res.json();
+      const ul = document.getElementById('lista');
+      lista.forEach(m => {
+        const li = document.createElement('li');
+        li.innerHTML = `<strong>${m.titulo}</strong> - ${m.artista}
+          <br>
+          <audio controls preload="metadata">
+            <source src="http://localhost:5000/api/musica/${m.id}/arquivo" type="audio/mpeg">
+            Seu navegador não suporta audio.
+          </audio>
+        `;
+        ul.appendChild(li);
+      });
+    }
+    carregar();
+  </script>
+</body>
+</html>
